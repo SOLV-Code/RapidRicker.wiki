@@ -1,6 +1,34 @@
 *Just a place to park some initial notes for now*
 
 
+
+## Model Forms
+
+### Standard Ricker
+
+```
+Ricker.model.MCMC <- function(){
+    for (i in 1:N) {                       #loop over N sample points
+      R_Obs[i] ~ dlnorm(Y[i],tau_R)          #likelihood -> predicted value for NA in data set
+      Y[i] <- RS[i] +log(S[i])               # calc log(R) - fitted values
+      RS[i] <- alpha - beta * S[i]           # ricker model 
+      Rep[i] ~ dlnorm(Y[i],tau_R)
+    }
+
+    Rec_track_BY1<- Rep[N-track-3]  
+    Rec_track_BY2<- Rep[N-track-2]  
+    Rec_track_BY3<- Rep[N-track-1]  
+    Rec_track_BY4<- Rep[N-track]
+    
+    alpha ~ dnorm(p.alpha,tau_alpha)        #prior for alpha (actually ln.alpha!) -> fix? 
+    beta <-1/C					   # prior for beta
+    C~ dlnorm(p.beta, tau_beta)       			   # prior for beta 
+    tau_R ~ dgamma(0.001,0.001)                    #prior for precision parameter
+    sigma <- 1/sqrt(tau_R) 			# changed based on Fleishman and Evenson     	
+
+}
+```
+
 ## Differences between MCMC packages
 
 R2WinBUGS and R2JAGS handle thinning the same way, but R2OpenBUGS does the opposite!
