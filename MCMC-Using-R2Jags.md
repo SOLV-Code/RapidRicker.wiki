@@ -1,0 +1,17 @@
+*Just a place to park some initial notes for now*
+
+
+## Differences between MCMC packages
+
+R2WinBUGS and R2JAGS handle thinning the same way, but R2OpenBUGS does the opposite!
+R2WINBUGS & R2JAGS:  do n.burnin and n.samples, then thins based on n.thin, so that   n.sample/n.thin mcmc samples are stored
+R2 OpenBUGS: does n.burnin*n.thin and n.samples*n.thin, then stores n.samples mcmc samples
+
+Even if you adjust settings accordingly, there are still small differences:
+- R2WinBUGS rounds up when calculating n.iter/n.thin, then drops some of the final samples for some unknown reason
+- R2OpenBUGS rounds up when calculating n.iter/n.thin
+- R2JAGS behaves exactly like R2OpenBUGS *after* the above correction
+
+So, for  settings.in = list(n.chains=2, n.burnin=20000, n.thin=60,n.samples=50000)
+- R2OpenBUGS and R2JAGS each do 333 burnin (after thinning) plus 500 samples (after burnin), and spits out 1000 MCMC samples (500 * 2 chains)
+- R2WinBUGS does 334 burnin (after thinning) plus 500 samples (after burnin), but spits out only 812 MCMC samples from the 2 chains. I have not been able to fix that last inconsistency, and have decided to call it a low priority...
