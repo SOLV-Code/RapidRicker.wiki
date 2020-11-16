@@ -2,7 +2,7 @@
 
 These are the current default values. Users can specify alternative settings.
 
-The *checkSRData()* function calculates data quality metrics for a SR data set, looking at the entire time series and at individual observations. Potential data concerns are flagged if metric values fall below, above, or outside the range of user-specified trigger values. For example, low contrast in spawner data (*Contr*) is flagged if $Max(Spn)/Min(Spn) < 4$, using the threshold from Clark *et al.* (2014).  Individual spawner observations (*OddSpn*) are flagged if they are an order of magnitude different from the median (i.e. less than 10%, or more than 10 times bigger).
+The *checkSRData()* function calculates data quality metrics for a SR data set, looking at the entire time series and at individual observations. Potential data concerns are flagged if metric values fall below, above, or outside the range of user-specified trigger values. For example, low contrast in spawner data (*Contr*) is flagged if ```Max(Spn)/Min(Spn) < 4```, using the threshold from Clark *et al.* (2014).  Individual spawner observations (*OddSpn*) are flagged if they are an order of magnitude different from the median (i.e. less than 10%, or more than 10 times bigger).
 
 
 Label | Criterion | Scope | Vars | Metric | Calc | Trigger
