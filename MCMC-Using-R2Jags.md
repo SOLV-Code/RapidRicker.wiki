@@ -7,24 +7,44 @@
 ### Standard Ricker
 
 ```
-Ricker.model.MCMC <- function(){
-    for (i in 1:N) {                       #loop over N sample points
-      R_Obs[i] ~ dlnorm(Y[i],tau_R)          #likelihood -> predicted value for NA in data set
-      Y[i] <- RS[i] +log(S[i])               # calc log(R) - fitted values
-      RS[i] <- alpha - beta * S[i]           # ricker model 
-      Rep[i] ~ dlnorm(Y[i],tau_R)
-    }
 
-    Rec_track_BY1<- Rep[N-track-3]  
-    Rec_track_BY2<- Rep[N-track-2]  
-    Rec_track_BY3<- Rep[N-track-1]  
-    Rec_track_BY4<- Rep[N-track]
+ricker.BUGS <- function(){
+# adapted from code originally developed by Catherine Michielsens, Sue Grant, and Bronwyn MacDonald.
+    for (i in 1:N) {                       #loop over N sample points
+      R_Obs[i] ~ dlnorm(logR[i],tau_R)          #likelihood -> predicted value for NA in data set
+      logR[i] <- RS[i] +log(S[i])               # calc log(R) - fitted values
+      RS[i] <- ln.alpha - beta * S[i]           # ricker model 
+   }
+
     
-    alpha ~ dnorm(p.alpha,tau_alpha)        #prior for alpha (actually ln.alpha!) -> fix? 
+    ln.alpha ~ dnorm(p.alpha,tau_alpha)        #prior for alpha (actually ln.alpha!) -> fix? 
     beta <-1/C					   # prior for beta
     C~ dlnorm(p.beta, tau_beta)       			   # prior for beta 
     tau_R ~ dgamma(0.001,0.001)                    #prior for precision parameter
     sigma <- 1/sqrt(tau_R) 			# changed based on Fleishman and Evenson     	
+	
+	ln.alpha.c <- ln.alpha + (sigma * sigma / 2) # bias correction for lognormal skewness
+    
+ #BIOLOGICAL BENCHMARKS
+ # adapted from code in Miller & Pestal 2020 Taku Sockeye Res Doc
+    S.max <- 1 / beta 
+    alpha.c <- min(exp(ln.alpha.c),1.0E4)
+    S.eq.c <- ln.alpha.c * S.max 
+	
+# Hilborn Proxy ("_h" in the output from calcDetRickerBM)
+    U.msy.c <- ln.alpha.c * (0.5-0.07*ln.alpha.c)
+    S.msy.c <- S.eq.c *(0.5-0.07*ln.alpha.c)  
+    
+# Peterman Approximation ("_p" in the output from calcDetRickerBM)
+    positive.lna.c <- step(ln.alpha.c)
+    ln.alpha.c.nonneg <- ln.alpha.c * positive.lna.c
+    S.eq.c2 <- ln.alpha.c.nonneg * S.max 
+    peterman.approx.c <- (0.5 - 0.65*pow(ln.alpha.c.nonneg,1.27) / (8.7 +pow(ln.alpha.c.nonneg,1.27)))
+    U.msy.c2 <- ln.alpha.c.nonneg * peterman.approx.c 
+    S.msy.c2 <- U.msy.c2 / beta  
+    U.max.c2 <- 1 - 1 / exp(ln.alpha.c.nonneg) 
+    S.msy.c.80 <- S.msy.c *0.80
+    S.msy.c2.80 <- S.msy.c2 *0.80    
 
 }
 ```
