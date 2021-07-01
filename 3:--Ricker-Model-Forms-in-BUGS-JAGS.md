@@ -1,6 +1,6 @@
 ## Introduction
 
-The *RapidRicker* package currently includes Bayesian implementations for3 forms of the Ricker model:
+The *RapidRicker* package currently includes Bayesian implementations for 3 forms of the Ricker model:
 
 * *Ricker* (Basic Ricker Model): Text
 * *RickerAR1* (Ricker Model with Lag1 autoregression): Text
