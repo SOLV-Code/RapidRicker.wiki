@@ -1,7 +1,12 @@
 *Just a place to park some initial notes for now*
 **NEED TO UPDATE**
 
+## Basic Idea of Markov Chain Monte Carlo (MCMC)
 
+
+## MCMC Packages in R
+
+TEXT
 
 ## Differences between MCMC packages
 
