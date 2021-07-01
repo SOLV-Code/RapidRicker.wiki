@@ -48,11 +48,13 @@ CODE
 
 ## Parameter Explanations
 
+*Sample values are for a stock with Spn ranging from X to Y*.
+
 
 |Variable | Definition | Sample Value |
 | -- | -- | -- |
-| Stock	      |  stock or aggregate label |  Nass   |  
-| ModelType  |  type of model being fitted |  RickerBasic |	
+| Stock	      |  stock or aggregate label |  "Stock2"  |  
+| ModelType  |  type of model being fitted |  "RickerBasic" |	
 | n.chains	  | number of separate sequences of MCMC samples |  2  |
 | n.burnin	  |  number of initial samples to discard | 20,000  |
 | n.thin	  | number of subsamples |  60 |
