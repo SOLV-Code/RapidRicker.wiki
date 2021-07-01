@@ -1,11 +1,21 @@
+## Introduction
 
-## Standard Ricker Model
+The *RapidRicker* package currently includes Bayesian implementations for3 forms of the Ricker model:
 
-### Introduction
+* *Ricker* (Basic Ricker Model): Text
+* *RickerAR1* (Ricker Model with Lag1 autoregression): Text
+* *RickerKalman* (Ricker model with time-varying productivity): Text
 
-Text
+## JAGS Code
 
-### JAGS Code
+### Basic Ricker 
+
+```
+
+CODE
+
+```
+## Ricker AR1
 
 ```
 
@@ -13,10 +23,20 @@ CODE
 
 ```
 
-### Worked Example
+## Ricker Kalman
+
+```
+
+CODE
+
+```
+
+## Worked Examples
 
 
-### Parameter Explanations
+
+
+## Parameter Explanations
 
 
 |Variable | Definition | Sample Value |
