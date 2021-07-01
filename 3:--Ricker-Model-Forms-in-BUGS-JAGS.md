@@ -6,7 +6,7 @@ The *RapidRicker* package currently includes Bayesian implementations for3 forms
 * *RickerAR1* (Ricker Model with Lag1 autoregression): Text
 * *RickerKalman* (Ricker model with time-varying productivity): Text
 
-## JAGS Code
+## BUGS/JAGS Code
 
 ### Concepts and Definitions
 
