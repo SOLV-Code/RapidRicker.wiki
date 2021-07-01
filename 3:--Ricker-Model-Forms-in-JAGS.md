@@ -54,9 +54,9 @@ CODE
 |sr.scale    |  |  |	
 | max.scalar    |  |  |
 
+## Notes
 
-
-*Sample Size Example*
+### Sample Size Calculation
 
 Using the sample settings listed above:
 
@@ -65,8 +65,7 @@ Using the sample settings listed above:
    * 30k used samples / 60 thinning = 500 retained samples
 * 500 samples / chain * 2 chains = 1,000 samples in the output
 
-
-*KEY POINTS*: 
+*Key Points*: 
 
 * to increase the burn.in, you need to increase *BOTH* the burnin and the total sample size.  To increase the sample size,
  you only need to increase the total sample size.
