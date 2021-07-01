@@ -74,13 +74,13 @@ Using the sample settings listed above:
    * 50k total samples - 20k burnin = 30k used samples
    * 30k used samples / 60 thinning = 500 retained samples
 * 500 samples / chain * 2 chains = 1,000 samples in the output
-
-*Key Points*: 
-
 * to increase the burn.in, you need to increase *BOTH* the burnin and the total sample size.  To increase the sample size,
  you only need to increase the total sample size.
+
+### Capacity Priors
+
 * a larger value for p.beta corresponds to a larger capacity, which translates into a smaller *beta*, which in turn means less of above
-density-dependent "penalty" on productivity in the RIcker form:
+density-dependent "penalty" on productivity in the Ricker form:
 
 ```
 logR[i] <- RS[i] +log(S[i]) # calc log(R) - fitted values
