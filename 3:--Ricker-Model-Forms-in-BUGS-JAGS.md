@@ -27,6 +27,9 @@ CODE
 ```
 ## Ricker AR1
 
+The code is modified from code by Catherine Michielsens and expanded for AR1 based on Eq21 and 22 of [Fleischman and Evenson (2010; ADFG FMS10-04)](https://www.adfg.alaska.gov/FedAidPDFs/FMS10-04.pdf).
+#' An example of previous use is \href{https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2015/2015_048-eng.html}{Taku Coho}.
+
 ```
 
 CODE
