@@ -2,9 +2,9 @@
 
 The *RapidRicker* package currently includes Bayesian implementations for 3 forms of the Ricker model:
 
-* *Ricker* (Basic Ricker Model): Text
-* *RickerAR1* (Ricker Model with Lag1 autoregression): Text
-* *RickerKalman* (Ricker model with time-varying productivity): Text
+* *Ricker* (Basic Ricker Model): density-dependent productivity, but relationship is assumed to be stable over time (i.e. R/S changes with spawner abundance, but for a given spawner abundance the expected recruits are the same in 1980 and in 2005. -> get 1 alpha parameter (productivity) and 1 beta parameter (capacity)
+* *RickerAR1* (Ricker Model with Lag1 autoregression): checks for an underlying pattern in the productivity residuals, *then removes the pattern based on the assumption that there is a stable underlying relationship, before estimating the parameters* -> get 1 alpha parameter (productivity) and 1 beta parameter (capacity)
+* *RickerKalman* (Ricker model with time-varying productivity): checks for an underlying pattern in the productivity residuals, *then estimates a year-specific productivity parameter* -> get 1 alpha parameter *for each brood year* (productivity) and 1 beta parameter that is fixed over time (capacity)
 
 ## BUGS/JAGS Code
 
