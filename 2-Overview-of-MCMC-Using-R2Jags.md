@@ -20,6 +20,17 @@ TEXT
 
 ## Differences between MCMC packages
 
+
+### Random Seeds
+
+WinBUGS resets to a fixed random seed every time you run it (regardless of the random seed you set in R), whereas OpenBUGS and JAGS use a random (different?) random seed every time. Therefore:
+
+* two people running a WinBUGS MCMC with the same settings will get the same result on 2 different computers (and you'll get the exact same result every time you run it). This may give you a false sense of stability.
+* OpenBUGS and JAGS will give you different results every time you run it, so re-doing the model run a few times and comparing the results is a good way of checking the stability of estimates.
+
+
+### Thinning
+
 R2WinBUGS and R2JAGS handle thinning the same way, but R2OpenBUGS does the opposite!
 R2WINBUGS & R2JAGS:  do n.burnin and n.samples, then thins based on n.thin, so that   n.sample/n.thin mcmc samples are stored
 R2 OpenBUGS: does n.burnin*n.thin and n.samples*n.thin, then stores n.samples mcmc samples
