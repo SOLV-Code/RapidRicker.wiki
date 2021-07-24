@@ -56,7 +56,7 @@ RS[i] <- ln.alpha - beta * S[i] + phi * log.resid[i-1]
 
 ## Ricker Kalman
 
-INSERT TEXT
+The Ricker Kalman JAGS code ([available here](https://github.com/SOLV-Code/RapidRicker/blob/main/inst/BUILT_IN_MODEL_RickerKalman_BUGS.txt) has been adapted by Ann-Marie Huang (DFO) from the *Basic Ricker* code described above based on SOURCE. An example of previous use is the [Recovery Potential Assessment of 9 Fraser Sockeye Conservation Units](https://waves-vagues.dfo-mpo.gc.ca/Library/40980765.pdf).
 
 ```
 
