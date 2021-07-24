@@ -20,20 +20,22 @@ The *RapidRicker* package currently includes Bayesian implementations for 3 form
 
 ### Basic Ricker 
 
-```
+JAGS
 
-CODE
 
-```
+
 ## Ricker AR1
 
-The code is modified from code by Catherine Michielsens and expanded for AR1 based on Eq21 and 22 of [Fleischman and Evenson (2010; ADFG FMS10-04)](https://www.adfg.alaska.gov/FedAidPDFs/FMS10-04.pdf). An example of previous use is [this Taku Coho Benchmarks paper](https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2015/2015_048-eng.html).
+The JAGS code ([available here](https://github.com/SOLV-Code/RapidRicker/blob/main/inst/BUILT_IN_MODEL_RickerAR1_BUGS.txt)) has been expanded for AR1 from the *Basic Ricker* code described above based on Eq21 and 22 of [Fleischman and Evenson (2010; ADFG FMS10-04)](https://www.adfg.alaska.gov/FedAidPDFs/FMS10-04.pdf). An example of previous use is [this Taku Coho Benchmarks paper](https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2015/2015_048-eng.html).
+
+The key feature is an extension of the basic Ricker equation with a year-specific residuals that depends on the residual from 1 year earlier and a scaling parameter ```phi```. This way "good" years (positive residuals) will tend to follow "good" years, and "bad" years tend to follow "bad" years, capturing an underlying pattern over time, *but excluding it from the estimates of alpha and beta*. 
 
 ```
-
-CODE
-
+RS[i] <- ln.alpha - beta * S[i] + phi * log.resid[i-1] 
 ```
+
+
+
 
 ## Ricker Kalman
 
