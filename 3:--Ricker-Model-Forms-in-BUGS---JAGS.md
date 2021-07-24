@@ -70,24 +70,23 @@ CODE
 *Sample values are for a stock with Spn ranging from X to Y*.
 
 
+### Identifiers
+
 |Variable | Definition | Sample Value |
 | -- | -- | -- |
 | Stock	      |  stock or aggregate label |  "Stock2"  |  
 | ModelType  |  type of model being fitted |  "RickerBasic" |	
+
+
+
+### MCMC Settings
+
+|Variable | Definition | Sample Value |
+| -- | -- | -- |
 | n.chains	  | number of separate sequences of MCMC samples |  2  |
 | n.burnin	  |  number of initial samples to discard | 20,000  |
 | n.thin	  | number of subsamples |  60 |
 | n.samples	  |  *TOTAL* number of samples per chain |  50,000  |
-| p.alpha	  |  this is actually *log(alpha)* in JAGS implementation ```ln.alpha ~ dnorm(p.alpha,tau_alpha)``` , but keeping spec file consistent with other implementations. |  |
-| tau_alpha	  |  |  |
-| p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is currently calculated as ```log( Max (Spn/sr.scale))```  | Depends on input units!  See notes below. |
-| tau_beta    |  |  |
-|sr.scale    |  |  |	
-| max.scalar    |  |  |
-
-## Notes
-
-### Sample Size Calculation
 
 Using the sample settings listed above:
 
@@ -97,6 +96,18 @@ Using the sample settings listed above:
 * 500 samples / chain * 2 chains = 1,000 samples in the output
 * to increase the burn.in, you need to increase *BOTH* the burnin and the total sample size.  To increase the sample size,
  you only need to increase the total sample size.
+
+### Priors
+
+|Variable | Definition | Sample Value |
+| -- | -- | -- |
+| p.alpha	  |  this is actually *log(alpha)* in JAGS implementation ```ln.alpha ~ dnorm(p.alpha,tau_alpha)``` , but keeping spec file consistent with other implementations. |  |
+| tau_alpha	  |  |  |
+| p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is currently calculated as ```log( Max (Spn/sr.scale))```  | Depends on input units!  See notes below. |
+| tau_beta    |  |  |
+|sr.scale    |  |  |	
+| max.scalar    |  |  |
+
 
 ### Capacity Priors
 
