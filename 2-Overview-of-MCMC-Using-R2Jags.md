@@ -8,11 +8,12 @@ TEXT
 
 ## MCMC Packages in R
 
-TEXT
-
-WinBUGS
-OpenBUGS
-JAGS
+| R Package   | MCMC Engine | Notes |
+| -- | -- | -- |
+| |WinBUGS |   |   |   
+| |OpenBUGS |   |   |   
+| |JAGS |   |   |   
+| |STAN |   |   |   
 
 
 
