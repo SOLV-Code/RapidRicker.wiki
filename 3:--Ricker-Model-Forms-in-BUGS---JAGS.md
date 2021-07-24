@@ -67,9 +67,6 @@ CODE
 
 ## Parameter Explanations
 
-*Sample values are for a stock with Spn ranging from X to Y*.
-
-
 ### Identifiers
 
 |Variable | Definition | Sample Value |
@@ -99,23 +96,16 @@ Using the sample settings listed above:
 
 ### Priors
 
-|Variable | Definition | Sample Value |
-| -- | -- | -- |
-| p.alpha	  |  this is actually *log(alpha)* in JAGS implementation ```ln.alpha ~ dnorm(p.alpha,tau_alpha)``` , but keeping spec file consistent with other implementations. |  |
-| tau_alpha	  |  |  |
-| p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is currently calculated as ```log( Max (Spn/sr.scale))```  | Depends on input units!  See notes below. |
-| tau_beta    |  |  |
-|sr.scale    |  |  |	
+|Variable | Definition |
+| -- | -- |
+| p.alpha	  |  this is actually *log(alpha)* in JAGS implementation ```ln.alpha ~ dnorm(p.alpha,tau_alpha)``` , but keeping spec file consistent with other implementations. |  
+| tau_alpha	  |  |  
+| p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is currently calculated as ```log( Max (Spn/sr.scale))``` . A larger value for p.beta corresponds to a larger capacity, which translates into a smaller *beta*, which in turn means less of a density-dependent "penalty" on productivity in the Ricker form (see equations above) |
+| tau_beta    |  |  
+|sr.scale    |  |  
 | max.scalar    |  |  |
 
 
-### Capacity Priors
-
-* a larger value for p.beta corresponds to a larger capacity, which translates into a smaller *beta*, which in turn means less of a
-density-dependent "penalty" on productivity in the Ricker form:
-
-```
-logR[i] <- RS[i] +log(S[i]) # calc log(R) - fitted values
-RS[i] <- ln.alpha - beta * S[i] # ricker model
-```
+We are currently exploring approaches for setting default priors based on the input values for a stock (e.g. observed range of spawners). 
+For details, see discussion [here](https://github.com/SOLV-Code/RapidRicker/issues/71).
 
