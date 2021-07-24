@@ -56,11 +56,18 @@ RS[i] <- ln.alpha - beta * S[i] + phi * log.resid[i-1]
 
 ## Ricker Kalman
 
-The Ricker Kalman JAGS code ([available here](https://github.com/SOLV-Code/RapidRicker/blob/main/inst/BUILT_IN_MODEL_RickerKalman_BUGS.txt) has been adapted by Ann-Marie Huang (DFO) from the *Basic Ricker* code described above based on SOURCE. An example of previous use is the [Recovery Potential Assessment of 9 Fraser Sockeye Conservation Units](https://waves-vagues.dfo-mpo.gc.ca/Library/40980765.pdf).
+The Ricker Kalman JAGS code ([available here](https://github.com/SOLV-Code/RapidRicker/blob/main/inst/BUILT_IN_MODEL_RickerKalman_BUGS.txt)) has been adapted by Ann-Marie Huang (DFO) from the *Basic Ricker* code described above based on SOURCE. An example of previous use is the [Recovery Potential Assessment of 9 Fraser Sockeye Conservation Units](https://waves-vagues.dfo-mpo.gc.ca/Library/40980765.pdf).
+
+The key feature is an extension of the basic Ricker equation with a year-specific productivity parameter ```alpha``` that depends on the productivity from 1 year earlier and an incremental change parameter ```w```. The precision parameter ```tauw``` specifies big the change in productivity can be from 1 year to the next.
+
 
 ```
+ RS[i] <- ln.alpha[i] - beta * S[i]   
 
-CODE
+ and
+
+ln.alpha[i] <- ln.alpha[i-1] + w[i]
+w[i]~ dnorm(0,tauw)
 
 ```
 
