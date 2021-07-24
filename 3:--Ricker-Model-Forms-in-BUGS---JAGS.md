@@ -56,15 +56,13 @@ RS[i] <- ln.alpha - beta * S[i] + phi * log.resid[i-1]
 
 ## Ricker Kalman
 
+INSERT TEXT
+
 ```
 
 CODE
 
 ```
-
-## Worked Examples
-
-
 
 
 ## Parameter Explanations
