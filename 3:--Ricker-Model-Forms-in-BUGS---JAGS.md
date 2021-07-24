@@ -80,7 +80,7 @@ CODE
 | n.samples	  |  *TOTAL* number of samples per chain |  50,000  |
 | p.alpha	  |  this is actually *log(alpha)* in JAGS implementation ```ln.alpha ~ dnorm(p.alpha,tau_alpha)``` , but keeping spec file consistent with other implementations. |  |
 | tau_alpha	  |  |  |
-| p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is to put "CALC" into this field and then calculate in the prep step as ```log( Max (Spn/sr.scale))```  | Depends on input units!  See notes below. |
+| p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is currently calculated as ```log( Max (Spn/sr.scale))```  | Depends on input units!  See notes below. |
 | tau_beta    |  |  |
 |sr.scale    |  |  |	
 | max.scalar    |  |  |
