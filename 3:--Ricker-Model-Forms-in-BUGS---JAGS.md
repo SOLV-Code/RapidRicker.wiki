@@ -100,7 +100,7 @@ Using the sample settings listed above:
 
 ### Capacity Priors
 
-* a larger value for p.beta corresponds to a larger capacity, which translates into a smaller *beta*, which in turn means less of above
+* a larger value for p.beta corresponds to a larger capacity, which translates into a smaller *beta*, which in turn means less of a
 density-dependent "penalty" on productivity in the Ricker form:
 
 ```
