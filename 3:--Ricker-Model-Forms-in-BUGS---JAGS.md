@@ -58,13 +58,13 @@ RS[i] <- ln.alpha - beta * S[i] + phi * log.resid[i-1]
 
 The Ricker Kalman JAGS code ([available here](https://github.com/SOLV-Code/RapidRicker/blob/main/inst/BUILT_IN_MODEL_RickerKalman_BUGS.txt)) has been adapted by Ann-Marie Huang (DFO) from the *Basic Ricker* code described above based on SOURCE. An example of previous use is the [Recovery Potential Assessment of 9 Fraser Sockeye Conservation Units](https://waves-vagues.dfo-mpo.gc.ca/Library/40980765.pdf).
 
-The key feature is an extension of the basic Ricker equation with a year-specific productivity parameter ```alpha``` that depends on the productivity from 1 year earlier and an incremental change parameter ```w```. The precision parameter ```tauw``` specifies big the change in productivity can be from 1 year to the next.
+The key feature is an extension of the basic Ricker equation with a year-specific productivity parameter ```alpha``` that depends on the productivity from 1 year earlier and an incremental change parameter ```w```. The precision parameter ```tauw``` specifies how big the change in productivity can be from 1 year to the next.
 
 
 ```
  RS[i] <- ln.alpha[i] - beta * S[i]   
 
- and
+where
 
 ln.alpha[i] <- ln.alpha[i-1] + w[i]
 w[i]~ dnorm(0,tauw)
@@ -72,14 +72,34 @@ w[i]~ dnorm(0,tauw)
 ```
 
 
-## Parameter Explanations
-
-### Identifiers
+## Arguments in the calcMCMCRickerBM() Function
+### Basic Inputs and Settings
 
 |Variable | Definition | Sample Value |
 | -- | -- | -- |
-| Stock	      |  stock or aggregate label |  "Stock2"  |  
-| ModelType  |  type of model being fitted |  "RickerBasic" |	
+|sr_obj    |  spawner-recruit data |   data frame with (at least) the variables ```Year```, ```Spn``` and ```Rec```. Others are ignored.|
+|sr.scale    |  scale paramter for the SR data |  an integer value used to rescale the Spn and Rec variables in sr_obj, prior to the MCMC fit, default = 10^6 (i.e. convert to millions). NOTE: If sr.scale is different from 1, then the benchmark estimates are scaled back up, but the MCMC estimates of alpha and beta will be in different units then the alpha and beta estimates from the deterministic fit.
+| model.type  |  type of model being fitted |  "RickerBasic"  of "RickerAR1" or "RickerKalman"|	
+
+
+
+
+sr_obj, sr.scale = 10^6,
+          model.type = "Basic",
+          model.file = "BUILT_IN_MODEL_Ricker_BUGS.txt",
+          min.obs=15,
+					mcmc.settings = list(n.chains=2, n.burnin=20000, n.thin=60,n.samples=50000),
+					mcmc.inits = "default",
+					mcmc.priors = list(p.alpha = 0,tau_alpha = 0.0001, p.beta = 1 , tau_beta = 0.1,max.scalar = 3,
+					                   shape.tau_R = 0.001,lambda_tau_R=0.01,shape.tauw = 0.01,lambda_tauw=0.001),
+					output = "short",
+					out.path = "MCMC_Out",
+					out.label = "MCMC",
+					mcmc.seed = "default",
+					tracing = FALSE
+
+
+
 
 
 
@@ -109,7 +129,7 @@ Using the sample settings listed above:
 | tau_alpha	  |  |  
 | p.beta	  | this is actually the prior for capacity  *Smax*, where ```S.max ~ dlnorm(p.beta, tau_beta)```and ```beta <-1/S.max``` . The default is currently calculated as ```log( Max (Spn/sr.scale))``` . A larger value for p.beta corresponds to a larger capacity, which translates into a smaller *beta*, which in turn means less of a density-dependent "penalty" on productivity in the Ricker form (see equations above) |
 | tau_beta    |  |  
-|sr.scale    |  |  
+
 | max.scalar    |  |  |
 
 
