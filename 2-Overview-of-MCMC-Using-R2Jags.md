@@ -4,9 +4,18 @@
 ## Basic Idea of Markov Chain Monte Carlo (MCMC)
 
 
+TEXT
+
 ## MCMC Packages in R
 
 TEXT
+
+WinBUGS
+OpenBUGS
+JAGS
+
+
+
 
 ## Differences between MCMC packages
 
