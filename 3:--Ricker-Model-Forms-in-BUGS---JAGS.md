@@ -88,9 +88,13 @@ To be incorporated:
 * min.obs=15,					,
 
 					output = "short",
+
 					out.path = "MCMC_Out",
+
 					out.label = "MCMC",
+
 					mcmc.seed = "default",
+
 					tracing = FALSE
 
 
@@ -139,4 +143,7 @@ For details, see discussion [here](https://github.com/SOLV-Code/RapidRicker/issu
 
 TO INCORPORATE:
 
+					mcmc.inits = "default",
 
+					mcmc.priors = list(p.alpha = 0,tau_alpha = 0.0001, p.beta = 1 , tau_beta = 0.1,max.scalar = 3,
+					                   shape.tau_R = 0.001,lambda_tau_R=0.01,shape.tauw = 0.01,lambda_tauw=0.001),
