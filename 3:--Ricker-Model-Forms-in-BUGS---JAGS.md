@@ -82,16 +82,11 @@ w[i]~ dnorm(0,tauw)
 | model.type  |  type of model being fitted |  "RickerBasic"  of "RickerAR1" or "RickerKalman"|	
 
 
+To be incorporated:
 
+* model.file = "BUILT_IN_MODEL_Ricker_BUGS.txt",
+* min.obs=15,					,
 
-sr_obj, sr.scale = 10^6,
-          model.type = "Basic",
-          model.file = "BUILT_IN_MODEL_Ricker_BUGS.txt",
-          min.obs=15,
-					mcmc.settings = list(n.chains=2, n.burnin=20000, n.thin=60,n.samples=50000),
-					mcmc.inits = "default",
-					mcmc.priors = list(p.alpha = 0,tau_alpha = 0.0001, p.beta = 1 , tau_beta = 0.1,max.scalar = 3,
-					                   shape.tau_R = 0.001,lambda_tau_R=0.01,shape.tauw = 0.01,lambda_tauw=0.001),
 					output = "short",
 					out.path = "MCMC_Out",
 					out.label = "MCMC",
@@ -111,6 +106,11 @@ sr_obj, sr.scale = 10^6,
 | n.burnin	  |  number of initial samples to discard | 20,000  |
 | n.thin	  | number of subsamples |  60 |
 | n.samples	  |  *TOTAL* number of samples per chain |  50,000  |
+
+These are included as a list in the function call:
+``` 
+mcmc.settings = list(n.chains=2, n.burnin=20000, n.thin=60,n.samples=50000)
+````
 
 Using the sample settings listed above:
 
@@ -135,4 +135,8 @@ Using the sample settings listed above:
 
 We are currently exploring approaches for setting default priors based on the input values for a stock (e.g. observed range of spawners). 
 For details, see discussion [here](https://github.com/SOLV-Code/RapidRicker/issues/71).
+
+
+TO INCORPORATE:
+
 
