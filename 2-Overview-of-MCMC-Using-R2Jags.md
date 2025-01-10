@@ -1,22 +1,4 @@
 *Just a place to park some initial notes for now*
-**NEED TO UPDATE**
-
-## Basic Idea of Markov Chain Monte Carlo (MCMC)
-
-
-TEXT
-
-## MCMC Packages in R
-
-| R Package   | MCMC Engine | Notes |
-| -- | -- | -- |
-| |WinBUGS |   |   |   
-| |OpenBUGS |   |   |   
-| |JAGS |   |   |   
-| |STAN |   |   |   
-
-
-
 
 ## Differences between MCMC packages
 
